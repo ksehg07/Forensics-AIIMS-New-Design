@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>National Forensics Division — UMID</title>
+  <meta name="description" content="UMID — Unidentified Bodies, Missing Persons Identification Portal and DNA Database" />
+
+  <link rel="stylesheet" href="umid-network.css">
+  <link rel="stylesheet" href="how-to-claim.css">
+  <link rel="stylesheet" id="font-awesome-css"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" type="text/css" media="all">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <canvas id="helixCanvas" class="bg-canvas" aria-hidden="true"></canvas>
+  <canvas id="particles" class="bg-canvas" aria-hidden="true"></canvas>
+  <div class="bg-overlay" aria-hidden="true"></div>
+
+  <header class="site-header" id="siteHeader" role="banner" aria-label="Primary navigation">
+    <div class="nav-left">
+      <button class="logo-btn" id="leftLogo" aria-controls="navCenter" aria-expanded="false" title="National emblem">
+        <img src="AIIMS-logo.png" alt="Left logo" class="logo-img" id="leftImg">
+        <div class="logo-label" id="leftLabel"><img src="main-logo.png" alt="main logo" class="main-logo" id="mainLogo">
+        </div>
+      </button>
+    </div>
+
+    <nav class="nav-center" id="navCenter" role="navigation" aria-label="Main menu">
+      <div class="nav-item">
+        <button class="nav-link" data-dd="ddHome" aria-expanded="false">Home <span class="underline"></span></button>
+        <div class="dropdown" id="ddHome" role="menu" aria-hidden="true">
+          <a href="#overview">Overview</a>
+          <a href="#highlights">Highlights</a>
+          <a href="#updates">Updates</a>
+        </div>
+      </div>
+
+      <div class="nav-item">
+        <button class="nav-link" data-dd="ddAbout" aria-expanded="false">About <span class="underline"></span></button>
+        <div class="dropdown" id="ddAbout" role="menu" aria-hidden="true">
+          <a href="#vision">Vision</a>
+          <a href="#team">Team</a>
+          <a href="#history">History</a>
+        </div>
+      </div>
+
+      <div class="nav-item">
+        <button class="nav-link" data-dd="ddServices" aria-expanded="false">Services <span
+            class="underline"></span></button>
+        <div class="dropdown" id="ddServices" role="menu" aria-hidden="true">
+          <a href="#labs">Forensic Labs</a>
+          <a href="#cyber">Cyber Analysis</a>
+          <a href="#field">Field Support</a>
+        </div>
+      </div>
+
+      <div class="nav-item">
+        <button class="nav-link" data-dd="ddContact" aria-expanded="false">Contact Us <span
+            class="underline"></span></button>
+        <div class="dropdown" id="ddContact" role="menu" aria-hidden="true">
+          <a href="#locations">Locations</a>
+          <a href="#support">Support Form</a>
+          <a href="#careers">Careers</a>
+        </div>
+      </div>
+
+      <div class="nav-item"><a class="nav-link" href="#database">Database <span class="underline"></span></a></div>
+      <div class="nav-item"><a class="nav-link" href="#login">Login <span class="underline"></span></a></div>
+
+      <div class="nav-item">
+        <button class="nav-link" id="langBtn" data-dd="ddLang" aria-expanded="false">Multi-Lang <span
+            class="underline"></span></button>
+        <div class="dropdown multi-lang" id="ddLang" role="menu" aria-hidden="true" style="z-index:1600">
+          <div id="google_translate_element" style="min-width:220px;"></div>
+        </div>
+      </div>
+    </nav>
+
+    <div class="nav-right">
+      <button class="logo-btn" id="rightLogo" aria-controls="navCenter" aria-expanded="false" title="Ministry emblem">
+        <img src="icmr-logo.png" alt="Right logo" class="logo-img" id="rightImg">
+        <div class="logo-label" id="rightLabel"><img src="icmr-written-logo.png" alt="right logo written"
+            class="icmr-logo" id="rightLogo"></div>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <section class="section" id="overview" aria-labelledby="heroTitle">
+        <div class="hero-wrap" role="region" aria-label="UMID hero and stats">
+          <div class="hero-left">
+            <div class="kicker">Federal Science · Analytical Forensics</div>
+            <h1 id="heroTitle">Unidentified Bodies, Missing Persons Identification Portal and DNA Database (UMID)</h1>
+            <p class="lead">UMID is a secure national system to assist identification through DNA, biometrics, and
+              cross-jurisdictional records — aiding families and forensic investigations.</p>
+
+            <p class="muted" style="margin-bottom:8px;font-size:13px">UMID integrates lab findings, chain-of-custody
+              records, and interoperable matching algorithms to accelerate identification. The system follows strict
+              privacy & access control measures. Authorized forensic units can query anonymized datasets; family liaison
+              teams use guided workflows for sample submission. All analyses are logged and auditable.</p>
+
+            <div class="cta-row">
+              <button class="btn-primary"
+                onclick="document.getElementById('highlights').scrollIntoView({behavior:'smooth'})">Explore
+                Discoveries</button>
+              <button class="btn-ghost" id="readMoreBtn">Read more...</button>
+            </div>
+
+            <div class="carousel-box" aria-labelledby="carousel-title" role="region">
+              <div class="carousel-track-container">
+                <ul class="carousel-track">
+                  <li class="carousel-slide current-slide">
+                    <img class="carousel-image" src="banner-1.jpeg" alt="Forensic lab 1">
+                    <div class="carousel-caption">
+                      <div class="carousel-caption-title">Advanced DNA Sequencing</div>
+                      <div class="carousel-caption-sub">Our labs use next-gen sequencing for rapid identification.</div>
+                    </div>
+                  </li>
+                  <li class="carousel-slide">
+                    <img class="carousel-image" src="banner-2.jpeg" alt="Forensic lab 2">
+                    <div class="carousel-caption">
+                      <div class="carousel-caption-title">National Database Integration</div>
+                      <div class="carousel-caption-sub">Connecting centers across the nation for faster results.</div>
+                    </div>
+                  </li>
+                  <li class="carousel-slide">
+                    <img class="carousel-image" src="banner-1.jpeg" alt="Forensic team">
+                    <div class="carousel-caption">
+                      <div class="carousel-caption-title">Dedicated Forensic Teams</div>
+                      <div class="carousel-caption-sub">24/7 support for law enforcement and medical examiners.</div>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="carousel-nav">
+                <button class="carousel-indicator current-slide"></button>
+                <button class="carousel-indicator"></button>
+                <button class="carousel-indicator"></button>
+              </div>
+            </div>
+          </div>
+
+          <aside>
+            <div class="stats" role="list" style="margin-bottom:14px">
+              <div class="stat-card" role="listitem"><i class="fas fa-chart-line me-5"></i> <strong
+                  style="font-size:20px">1632</strong>
+                <div style="font-size:13px;margin-top:6px">Total Number of Cases</div>
+              </div>
+              <div class="stat-card" role="listitem"><i class="fas fa-users me-5"></i> <strong
+                  style="font-size:20px">942</strong>
+                <div style="font-size:13px;margin-top:6px">Total Number of Cases with A DNA Profile</div>
+              </div>
+              <div class="stat-card" role="listitem"><i class="fas fa-cogs me-5"></i> <strong
+                  style="font-size:20px">3</strong>
+                <div style="font-size:13px;margin-top:6px">Number of Claimed Cases</div>
+              </div>
+              <div class="stat-card" role="listitem"><strong style="font-size:20px">24/7</strong>
+                <div style="font-size:13px;margin-top:6px">Forensic Response Unit</div>
+              </div>
+            </div>
+
+            <div class="portal-card">
+              <strong style="color:var(--teal-dark)">Portal Access</strong>
+              <p style="margin-top:8px;font-size:13px;color:rgba(2,80,67,0.9)">Authorized agencies may request
+                credentials through the Ministry liaison. Secure SSO and multi-factor authentication are enforced.</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="networkSection">
+        <svg class="connector-lines" id="connectors"></svg>
+
+        <h2>Coordinating & Participating Centres</h2>
+
+        <a href="https://www.aiims.edu/" target="_blank" class="main-node" id="mainNode">
+          <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=600&q=60"
+            alt="AIIMS New Delhi" />
+          <div class="label">AIIMS, New Delhi</div>
+        </a>
+
+        <div class="scroll-area" id="scrollArea">
+          <div class="strip" id="strip"></div>
+        </div>
+      </section>
+
+      <section class="section" id="how-to-claim" aria-labelledby="howToTitle">
+        <div class="how-to-grid">
+
+          <div class="hero-left">
+            <div class="kicker">Step-by-Step Guide</div>
+            <h2 id="howToTitle">How to Identify a Body</h2>
+
+            <ol class="steps-list">
+              <li>
+                <a href="#">Search the database for results</a> according to the information you have or any close
+                relative.
+              </li>
+              <li>
+                Directly reach out to any of our centres with the location information.
+              </li>
+              <li>
+                Find all <a href="#">documents that are required</a> for the official identification.
+              </li>
+              <li>
+                Provide a Saliva/Blood sample of the claimant (as a blood relative) for subsequent DNA matching.
+              </li>
+              <li>
+                Inform the concerned police officials of your findings and actions.
+              </li>
+            </ol>
+          </div>
+
+          <div class="how-to-visual">
+            <div class="video-player-mockup">
+              <div class="video-player-header">
+                <div class="video-player-dots">
+                  <span class="dot-red"></span>
+                  <span class="dot-yellow"></span>
+                  <span class="dot-green"></span>
+                </div>
+                <div class="video-title">
+                  Database Search Tutorial
+                </div>
+              </div>
+              <div class="video-player-body">
+                <video src="YOUR-VIDEO.mp4" controls preload="metadata" style="width: 100%; display: block;">
+                  Your browser does not support the video tag.
+                </video>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <footer class="section" id="contact" aria-labelledby="contactTitle">
+        <div class="footer-grid">
+
+          <div class="contact-info">
+            <div class="kicker">Contact Us</div>
+            <h2 id="contactTitle">Department of Forensic Medicine & Toxicology</h2>
+            <p>
+              All India Institute of Medical Sciences, Ansari Nagar<br>
+              New Delhi - 110029
+            </p>
+            <ul class="contact-list">
+              <li><strong>Phone:</strong> <a href="tel:011-26594292">011-26594292</a></li>
+              <li><strong>Fax:</strong> <span>011-26588641</span></li>
+              <li><strong>Email:</strong> <a href="mailto:drchitta75@gmail.com">drchitta75@gmail.com</a></li>
+            </ul>
+            <div class="social-links">
+              <a href="#" aria-label="Twitter" title="Twitter"><i class="fab fa-twitter"></i></a>
+              <a href="#" aria-label="Facebook" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+              <a href="#" aria-label="Instagram" title="Instagram"><i class="fab fa-instagram"></i></a>
+              <a href="#" aria-label="LinkedIn" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+          </div>
+
+          <div class="map-container">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3503.220721092644!2d77.19961681508169!3d28.59312388243304!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390ce213d501659f%3A0x83e60a5e8842491a!2sAll%20India%20Institute%20of%20Medical%20Sciences%2C%20New%20Delhi!5e0!3m2!1sen!2sin!4v1668512000000" width="600" height="450" style="border:0;"
+              allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+        </div>
+      </footer>
+
+      <div class="small-foot">© <span id="year"></span> National Forensics Division — Ministry of Home Affairs</div>
+    </div>
+  </main>
+
+  <div class="partner-logos-container">
+    <div class="partner-logos" role="navigation" aria-label="Partner websites">
+      <a href="https://www.icmr.gov.in/" target="_blank" rel="noopener noreferrer">
+        <img src="icmr-logo.png" alt="ICMR Logo">
+      </a>
+      <a href="https://www.makeinindia.com/" target="_blank" rel="noopener noreferrer">
+        <img src="path/to/make-in-india-logo.png" alt="Make in India Logo">
+      </a>
+      <a href="https://www.india.gov.in/" target="_blank" rel="noopener noreferrer">
+        <img src="path/to/india-gov-logo.png" alt="India.gov.in Logo">
+      </a>
+      <a href="https://goidirectory.nic.in/" target="_blank" rel="noopener noreferrer">
+        <img src="path/to/goi-directory-logo.png" alt="GOI Web Directory Logo">
+      </a>
+      <a href="https://data.gov.in/" target="_blank" rel="noopener noreferrer">
+        <img src="path/to/data-gov-logo.png" alt="Data.gov.in Logo">
+      </a>
+      <a href="https://www.mygov.in/" target="_blank" rel="noopener noreferrer">
+        <img src="path/to/mygov-logo.png" alt="MyGov Logo">
+      </a>
+    </div>
+  </div>
+
+
+  <div class="small-foot-container">
+    <div class="small-foot" role="contentinfo">
+      <p>Website Content Managed by: <strong>Department of Forensic Medicine and Toxicology, AIIMS, New
+          Delhi-110029</strong></p>
+      <p>Designed, Developed and Hosted by: <strong>Indian Council of Medical Research (ICMR)</strong></p>
+      <div class="footer-meta">
+        <span>Last Updated: November 14, 2025</span>
+        <span>|</span>
+        <span>Total Visitors: 5917</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+  <script src="umid-network.js"></script>
+  
+  <script src="script.js"></script>
+</body>
+
+</html>
